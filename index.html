@@ -529,7 +529,7 @@ function useG7NameTicket(){
  if(window.studyStop)window.studyStop();
  const old=activeUser,entry=db[old];if(!entry)return;
  entry.game=Object.assign({},entry.game||{},{nameTickets:g7NameTicketCount()-1});
- delete db[old];db[next]=entry;localStorage.setItem("tl_accounts",JSON.stringify(db));
+ delete db[old];db[next]=entry;const fullBackup=localStorage.getItem("tl_full_backup_"+old);if(fullBackup){localStorage.setItem("tl_full_backup_"+next,fullBackup);localStorage.removeItem("tl_full_backup_"+old)}const savedTheme=localStorage.getItem("tl_theme_"+old);if(savedTheme){localStorage.setItem("tl_theme_"+next,savedTheme);localStorage.removeItem("tl_theme_"+old)}localStorage.setItem("tl_accounts",JSON.stringify(db));
  activeUser=next;loadPlayer(next);refreshG7Settings();alert("نام حساب تغییر کرد و تیکت مصرف شد.");
 }
 </script>
