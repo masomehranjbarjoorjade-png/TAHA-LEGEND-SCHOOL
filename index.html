@@ -343,5 +343,29 @@ setLanguage(currentLang);
 </style>
 <script id="user-requested-header-script">
 (()=>{const brand=document.querySelector('.brand-profile-head'),lang=document.querySelector('.app-lang'),old=brand&&brand.querySelector('.site-title');if(!brand||!lang||!old)return;old.textContent='TAHA LEGEND';lang.appendChild(old);const name=document.createElement('div');name.className='site-title player-name-heading';name.id='playerNameHeaderTitle';name.textContent=(document.getElementById('playerName')||{}).textContent||'بازیکن';brand.insertBefore(name,brand.firstChild);const source=document.getElementById('playerName');if(source){const sync=()=>{name.textContent=source.textContent||'بازیکن'};sync();new MutationObserver(sync).observe(source,{childList:true,characterData:true,subtree:true})}})();
-</script></body>
+</script><script id="auth-button-reliability-fix">
+(()=>{
+  const loginButton=document.querySelector('.auth-actions button.mini');
+  const registerButton=document.querySelector('.auth-actions button.primary');
+  if(typeof loginUser==='function') window.loginUser=loginUser;
+  if(typeof registerUser==='function') window.registerUser=registerUser;
+  if(loginButton){
+    loginButton.removeAttribute('onclick');
+    loginButton.addEventListener('click',event=>{
+      event.preventDefault();
+      if(typeof window.loginUser==='function') window.loginUser();
+      else document.getElementById('authMsg').textContent='بخش ورود بارگذاری نشده است؛ صفحه را تازه‌سازی کن.';
+    });
+  }
+  if(registerButton){
+    registerButton.removeAttribute('onclick');
+    registerButton.addEventListener('click',event=>{
+      event.preventDefault();
+      if(typeof window.registerUser==='function') window.registerUser();
+      else document.getElementById('authMsg').textContent='بخش ثبت‌نام بارگذاری نشده است؛ صفحه را تازه‌سازی کن.';
+    });
+  }
+})();
+</script>
+</body>
 </html>
