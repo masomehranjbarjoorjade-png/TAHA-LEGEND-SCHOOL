@@ -327,5 +327,18 @@ setLanguage(currentLang);
  $("studyStart").addEventListener("click",start);$("studyPause").addEventListener("click",pause);$("studyFinish").addEventListener("click",finish);
  window.studyRender=render;window.studyStop=finish;render();
 })();</script>
-</body>
+
+<style id="user-requested-header-layout">
+/* Keep profile pictures circular and remove decorative rectangular frames */
+.profile-avatar,.hero-profile{border:0!important;outline:0!important;box-shadow:none!important;border-radius:50%!important}
+.app-lang{display:flex!important;align-items:center;gap:10px;flex-wrap:wrap}
+.app-lang .site-title{width:auto!important;text-align:right!important;font-size:16px!important;white-space:nowrap}
+.brand-profile-head{display:flex!important;flex-direction:column!important;align-items:center!important}
+.brand-profile-head .site-title.player-name-heading{width:auto!important;text-align:center!important;color:#ffd15c!important;font-size:clamp(27px,5vw,39px)!important;font-weight:900!important}
+.profile-name-row #playerName{display:none!important}
+@media(max-width:700px){.app-lang{width:auto!important;justify-content:flex-start!important}.app-lang .site-title{font-size:14px!important}}
+</style>
+<script id="user-requested-header-script">
+(()=>{const brand=document.querySelector('.brand-profile-head'),lang=document.querySelector('.app-lang'),old=brand&&brand.querySelector('.site-title');if(!brand||!lang||!old)return;old.textContent='TAHA LEGEND';lang.appendChild(old);const name=document.createElement('div');name.className='site-title player-name-heading';name.id='playerNameHeaderTitle';name.textContent=(document.getElementById('playerName')||{}).textContent||'بازیکن';brand.insertBefore(name,brand.firstChild);const source=document.getElementById('playerName');if(source){const sync=()=>{name.textContent=source.textContent||'بازیکن'};sync();new MutationObserver(sync).observe(source,{childList:true,characterData:true,subtree:true})}})();
+</script></body>
 </html>
