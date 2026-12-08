@@ -1,4 +1,4 @@
-const CACHE_NAME="taha-legend-primary-pwa-v1";
+const CACHE_NAME="taha-legend-school2-pwa-v2";
 const ROOT=new URL("./",self.registration.scope);
 const HOME=new URL("./index.html",self.registration.scope).href;
 const ASSETS=["./","./index.html","./manifest.webmanifest","./icon.svg","./icon-192.png","./icon-512.png"].map(p=>new URL(p,self.registration.scope).href);
